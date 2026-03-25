@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Wave Electronics</title>
+<style>
+body{font-family:Arial;margin:0;background:#0f172a;color:#fff}
+header,nav,footer{text-align:center;background:#020617;padding:15px}
+nav a{color:#38bdf8;margin:0 10px;text-decoration:none}
+.container{max-width:1200px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:#1e293b;border-radius:10px;padding-bottom:10px;transition:0.3s}
+.card:hover{transform:scale(1.03)}
+.card img{width:100%;height:180px;object-fit:cover}
+.price{color:#38bdf8;font-weight:bold;padding:0 10px}
+.button{display:block;margin:10px;background:#38bdf8;color:#000;padding:8px;text-align:center;text-decoration:none;border-radius:5px;cursor:pointer}
+.badge{background:#ef4444;color:#fff;padding:3px 8px;border-radius:5px;font-size:12px;margin:10px;display:inline-block}
+.cart{position:fixed;top:10px;right:10px;background:#38bdf8;color:#000;padding:10px;border-radius:8px;cursor:pointer}
+#cartBox{display:none;position:fixed;right:10px;top:60px;background:#fff;color:#000;width:320px;padding:15px;border-radius:10px}
+input,select{width:100%;padding:8px;margin:5px 0}
+.review{font-size:13px;color:#ccc;padding:0 10px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Tech Wave Electronics</h1>
+<p>Premium Audio & Smart Watch Store</p>
+</header>
+
+<nav>
+<a href="#shop">Shop</a>
+<a href="#checkout">Checkout</a>
+</nav>
+
+<div class="cart" onclick="toggleCart()">🛒 Cart (<span id="count">0</span>)</div>
+
+<div id="cartBox">
+<h3>Your Cart</h3>
+<ul id="cartItems"></ul>
+<a href="#checkout" class="button">Proceed to Checkout</a>
+</div>
+
+<div class="container" id="shop">
+<h2>Top Products</h2>
+<div class="grid">
+
+<!-- 10+ PRODUCTS -->
+<div class="card"><span class="badge">Best Seller</span><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e"><h3>Over-Ear Headphones</h3><p class="price">$89</p><p class="review">⭐⭐⭐⭐⭐ (1,245)</p><div class="button" onclick="addToCart('Headphones $89')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1518449033847-2d5d9b6c1e5d"><h3>Wireless Earbuds</h3><p class="price">$49</p><p class="review">⭐⭐⭐⭐⭐ (980)</p><div class="button" onclick="addToCart('Earbuds $49')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1517059224940-d4af9eec41e3"><h3>Bluetooth Speaker</h3><p class="price">$59</p><p class="review">⭐⭐⭐⭐ (540)</p><div class="button" onclick="addToCart('Speaker $59')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1585386959984-a4155224f8c1"><h3>Soundbar</h3><p class="price">$149</p><p class="review">⭐⭐⭐⭐⭐ (320)</p><div class="button" onclick="addToCart('Soundbar $149')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1580894908361-967195033215"><h3>Neckband Earphones</h3><p class="price">$35</p><p class="review">⭐⭐⭐⭐ (210)</p><div class="button" onclick="addToCart('Neckband $35')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df"><h3>Studio Headphones</h3><p class="price">$129</p><p class="review">⭐⭐⭐⭐⭐ (410)</p><div class="button" onclick="addToCart('Studio Headphones $129')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1511732351661-2c5e3b77b6ae"><h3>Smart Watch Pro</h3><p class="price">$129</p><p class="review">⭐⭐⭐⭐⭐ (870)</p><div class="button" onclick="addToCart('Smart Watch $129')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30"><h3>Fitness Tracker</h3><p class="price">$59</p><p class="review">⭐⭐⭐⭐ (330)</p><div class="button" onclick="addToCart('Fitness Tracker $59')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1"><h3>Sports Smart Watch</h3><p class="price">$99</p><p class="review">⭐⭐⭐⭐⭐ (620)</p><div class="button" onclick="addToCart('Sports Watch $99')">Add to Cart</div></div>
+
+<div class="card"><img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12"><h3>Luxury Smart Watch</h3><p class="price">$199</p><p class="review">⭐⭐⭐⭐⭐ (290)</p><div class="button" onclick="addToCart('Luxury Watch $199')">Add to Cart</div></div>
+
+</div>
+</div>
+
+<div class="container" id="checkout">
+<h2>Checkout</h2>
+<form onsubmit="placeOrder(event)">
+<input type="text" placeholder="Full Name" required>
+<input type="email" placeholder="Email" required>
+<input type="text" placeholder="Address" required>
+<input type="text" placeholder="City" required>
+<input type="text" placeholder="Zip Code" required>
+<select>
+<option>Cash on Delivery</option>
+<option>UPI</option>
+<option>Card Payment</option>
+</select>
+<button class="button" type="submit">Place Order</button>
+</form>
+</div>
+
+<footer>
+<p>© 2026 Tech Wave Electronics</p>
+</footer>
+
+<div class="container" id="legal">
+<h2>Privacy Policy</h2>
+<p>At Tech Wave Electronics, we respect your privacy and are committed to protecting your personal information. We may collect basic details such as your name, email, and address during checkout to process orders efficiently. We do not sell, trade, or share your personal data with third parties except when required to fulfill orders or comply with legal obligations.</p>
+
+<p>We may use cookies and analytics tools to understand user behavior and improve website performance. By using this website, you agree to the use of such technologies.</p>
+
+<h2>Disclaimer</h2>
+<p>All products listed on this website are for informational and demonstration purposes. While we strive to provide accurate product descriptions and pricing, we do not guarantee completeness or accuracy at all times. This website does not provide professional or technical advice. Purchases are made at your own discretion.</p>
+
+<h2>Terms & Conditions</h2>
+<p>By using this website, you agree to follow all applicable laws and regulations. Orders placed through this website are subject to availability and acceptance. We reserve the right to cancel or refuse any order at our discretion.</p>
+
+<p>Prices and product availability may change without prior notice. Users are responsible for providing accurate information during checkout.</p>
+
+<p>Unauthorized use of this website may give rise to a claim for damages and/or be a criminal offense.</p>
+</div>
+
+<footer>
+
+<script>
+let cart=[];
+function addToCart(item){cart.push(item);document.getElementById('count').innerText=cart.length;let li=document.createElement('li');li.innerText=item;document.getElementById('cartItems').appendChild(li);} 
+function toggleCart(){let box=document.getElementById('cartBox');box.style.display=box.style.display==='block'?'none':'block';}
+function placeOrder(e){e.preventDefault();alert('Order placed successfully!');cart=[];document.getElementById('cartItems').innerHTML='';document.getElementById('count').innerText=0;}
+</script>
+
+</body>
+</html>
